@@ -137,7 +137,7 @@
   function status(id,text,error=false){const el=$(id);if(el){el.textContent=text;el.classList.toggle('error',error);}}
   function setupNav(){
     const menu=$('menu-button'),nav=$('main-nav');
-    if(menu&&nav)menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});
+    if(menu&&nav){const close=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open');};menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus();}});document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))close();});}
     document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
       const value=button.parentElement.querySelector('[data-copy-value]')?.textContent;
       const original=button.textContent;try{await copyText(value);button.textContent='Copied';}catch(e){button.textContent='Select and copy';}setTimeout(()=>button.textContent=original,1600);
